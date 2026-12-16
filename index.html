@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoReport | Neighborhood Crime & Safety Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Member 1: Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">GeoReport</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#geoNavbar"
+        aria-controls="geoNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="geoNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#alerts">Recent Alerts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#crime-log">Crime Log</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Member 1: Heading / Hero Section -->
+  <header class="bg-dark text-white py-5 border-bottom border-secondary">
+    <div class="container">
+      <h1 class="display-5 fw-bold">GeoReport Neighborhood Watch</h1>
+      <p class="lead text-light mb-4">
+        Real-time community reporting and mapping of local safety incidents, from minor disturbances to severe emergencies.
+      </p>
+      <a href="#crime-log" class="btn btn-primary btn-lg">View Incident Reports</a>
+    </div>
+  </header>
+
+  <!-- Member 2: Crime Severity Cards & Sample Data Table -->
+  <main id="alerts" class="container my-5 flex-grow-1">
+    <h2 class="h4 mb-3">Featured Neighborhood Reports</h2>
+    <div class="row g-3 mb-5">
+      <!-- Minor / Low Severity -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge bg-info text-dark mb-2">Low Severity (Minor)</span>
+            <h5 class="card-title">Vandalism &amp; Graffiti</h5>
+            <p class="card-text">
+              Spray-paint tagging reported along the corner wall of Sampaguita Street. Barangay tanods notified for cleanup.
+            </p>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <small class="text-muted">Reported 2 hours ago &bull; Zone 1</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Moderate Severity -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="badge bg-warning text-dark mb-2">Moderate Severity</span>
+            <h5 class="card-title">Bicycle &amp; Parcel Theft</h5>
+            <p class="card-text">
+              Unattended mountain bike and delivered packages stolen near Phase 2 gate. Nearby CCTV footage is under review.
+            </p>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <small class="text-muted">Reported 5 hours ago &bull; Zone 3</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- High / Severe -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-danger">
+          <div class="card-body">
+            <span class="badge bg-danger mb-2">Severe Incident</span>
+            <h5 class="card-title">Armed Robbery &amp; Break-In</h5>
+            <p class="card-text">
+              Forced residential entry and street mugging reported near the North Overpass. Local police patrol dispatched.
+            </p>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <small class="text-danger fw-semibold">Active Alert &bull; Zone 4</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sample Data Table (Little to Severe) -->
+    <h2 id="crime-log" class="h4 mb-3">Neighborhood Crime Log (Sample Data)</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Report ID</th>
+            <th>Incident Type</th>
+            <th>Location</th>
+            <th>Severity Level</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#GR-101</td>
+            <td>Late-Night Noise &amp; Littering</td>
+            <td>Mabini St., Block 2</td>
+            <td><span class="badge bg-secondary">Minimal</span></td>
+            <td>Resolved</td>
+          </tr>
+          <tr>
+            <td>#GR-102</td>
+            <td>Public Wall Graffiti</td>
+            <td>Sampaguita St. Corner</td>
+            <td><span class="badge bg-info text-dark">Low (Minor)</span></td>
+            <td>Cleanup Scheduled</td>
+          </tr>
+          <tr>
+            <td>#GR-103</td>
+            <td>Phone Snatching</td>
+            <td>Barangay Plaza East</td>
+            <td><span class="badge bg-warning text-dark">Moderate</span></td>
+            <td>Under Investigation</td>
+          </tr>
+          <tr>
+            <td>#GR-104</td>
+            <td>Vehicle Break-In</td>
+            <td>Oakwood Subd., Gate 2</td>
+            <td><span class="badge bg-orange text-bg-warning">High</span></td>
+            <td>CCTV Review</td>
+          </tr>
+          <tr>
+            <td>#GR-105</td>
+            <td>Armed Assault &amp; Robbery</td>
+            <td>North Highway Overpass</td>
+            <td><span class="badge bg-danger">Severe</span></td>
+            <td>Police Dispatched</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Member 3: Footer -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+      <small>&copy; 2026 Group 3 &mdash; GeoReport. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
