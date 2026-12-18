@@ -46,6 +46,13 @@ STYLE = """
   .alert { padding: 10px 12px; border-radius: 6px; font-size: 14px; margin-bottom: 4px; }
   .alert.error { background: #fee2e2; color: #b91c1c; }
   .alert.success { background: #dcfce7; color: #166534; }
+
+  /* group members */
+  .members { max-width: 520px; margin: 0 auto 24px; }
+  .members h3 { margin-bottom: 12px; }
+  .member { padding: 8px 0; border-bottom: 1px solid #e5e7eb; font-size: 15px; }
+  .member:last-child { border-bottom: none; }
+  .member span { display: block; color: #6b7280; font-size: 13px; }
 </style>
 """
 
@@ -63,6 +70,16 @@ FOOTER = """
   <div class="footer-bottom">&copy; 2026 GeoReport. All rights reserved.</div>
 </footer>
 """
+
+# Group members and emails
+MEMBERS = [
+    ("Alqueza, Jesserie", "mjalqueza@tip.edu.ph"),
+    ("Faisal, Joharry", "mjfaisal@tip.edu.ph"),
+    ("Magayones, Ma. Bea Francine", "mmbfmagayones@tip.edu.ph"),
+    ("Magbanua, Melben Carl", "mmcmagbanua@tip.edu.ph"),
+    ("Patoc, Marc Adoniss", "mmapatoc@tip.edu.ph"),
+    
+]
 
 
 def page(title, body):
@@ -149,12 +166,20 @@ def contact(request):
     elif success:
         alert = f"<div class='alert success'>{success}</div>"
 
+    members_html = "".join(
+        f"<div class='member'>{escape(n)}<span>{escape(e)}</span></div>" for n, e in MEMBERS
+    )
+
     body = (
         "<div class='hero'>"
         "<h1>Contact GeoReport</h1>"
         "<p>Send us your questions or feedback and our team will get back to you.</p>"
         "</div>"
         "<div class='container'>"
+        "<div class='card members'>"
+        "<h3>Group 3 Members</h3>"
+        + members_html +
+        "</div>"
         "<div class='card form-card'>"
         + alert +
         "<form method='POST'>"
